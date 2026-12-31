@@ -1,0 +1,10 @@
+{
+  "name": "Lost & Found Kampus",
+  "short_name": "L&F Kampus",
+  "description": "Aplikasi web mobile-first untuk melaporkan, mencari, dan mengklaim barang hilang atau temuan di kampus.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1D6FE8",
+  "lang": "id"
+}
