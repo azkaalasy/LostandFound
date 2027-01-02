@@ -1,3 +1,4 @@
+
 -- Lost & Found Kampus (MySQL 8)
 CREATE DATABASE IF NOT EXISTS lostfound CHARACTER SET utf8mb4;
 USE lostfound;
