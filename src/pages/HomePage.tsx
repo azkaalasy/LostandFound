@@ -50,7 +50,7 @@ export function HomePage() {
             <button
               type="button"
               onClick={() =>
-                navigate({ name: 'verification', verifSubTab: 'incoming' })
+                navigate({ name: 'notifications' })
               }
               className="relative flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-white/15 active:scale-95 transition-all"
               aria-label="Notifikasi verifikasi masuk"

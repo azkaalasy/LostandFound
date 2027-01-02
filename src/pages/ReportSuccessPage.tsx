@@ -1,73 +1,76 @@
-import { CheckCircle2, Eye, Home } from 'lucide-react';
+import { ArrowLeft, Check, Info } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { ItemStatusBadge } from '../components/ui/Badge';
-import { formatShortDate } from '../utils/format';
 
 export function ReportSuccessPage({ itemId }: { itemId: string }) {
-  const { getItemById, navigate } = useApp();
+  const { getItemById, navigate, goBack } = useApp();
   const item = getItemById(itemId);
+  const isFound = item?.type === 'found';
+  const date = item
+    ? new Date(`${item.eventDate}T00:00`).toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      })
+    : '';
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center px-4 py-12 animate-scale-in">
-      <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-6 md:p-8 text-center shadow-card">
-        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-8 ring-emerald-50/60">
-          <CheckCircle2 className="h-10 w-10" />
-        </div>
+    <div className="flex flex-1 flex-col bg-white pb-10 animate-fade-in">
+      <header className="flex items-center gap-3 rounded-b-[20px] bg-[#1D6FE8] px-4 py-4 text-white lg:rounded-none">
+        <button type="button" onClick={goBack} aria-label="Kembali">
+          <ArrowLeft className="h-5 w-5" />
+        </button>
+        <h1 className="text-lg font-bold">Laporan Terkirim</h1>
+      </header>
 
-        <h1 className="mt-5 text-xl font-extrabold tracking-tight text-slate-900">
-          Laporan Terkirim!
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-slate-500">
-          Terima kasih telah membantu komunitas kampus. Laporan Anda sudah tayang di Beranda dan
-          halaman Cari Barang.
+      <div className="mx-auto w-full max-w-md space-y-4 px-4 pt-10 text-center">
+        <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-50">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-green-600 text-green-600">
+            <Check className="h-5 w-5" />
+          </span>
+        </span>
+        <h2 className="text-lg font-bold">Laporan berhasil dikirim</h2>
+        <p className="text-sm text-slate-500">
+          Terima kasih sudah membantu. Laporan Anda kini dapat dilihat oleh komunitas kampus.
         </p>
 
         {item && (
-          <div className="mt-6 w-full rounded-2xl border border-slate-100 bg-slate-50/80 p-4 text-left">
-            <div className="flex items-center gap-3">
-              <img
-                src={item.imageUrl}
-                alt={item.title}
-                className="h-16 w-16 shrink-0 rounded-xl object-cover bg-slate-200"
-              />
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold text-[#1D6FE8]">{item.code}</span>
-                  <ItemStatusBadge status={item.status} />
-                </div>
-                <p className="mt-1 truncate text-sm font-bold text-slate-900">{item.title}</p>
-                <p className="mt-0.5 truncate text-[11px] text-slate-500">
-                  {item.category} • {formatShortDate(item.eventDate)} {item.eventTime}
-                </p>
+          <div className="rounded-xl bg-blue-50 p-3 text-left">
+            <div className="flex gap-3">
+              <img src={item.imageUrl} alt={item.title} className="h-14 w-14 rounded-lg object-cover" />
+              <div>
+                <p className="text-sm font-bold">{item.title}</p>
+                <p className="text-xs text-slate-500">{item.location}</p>
+                <span className="mt-1 inline-block rounded-full bg-blue-100 px-2 py-0.5 text-[11px] text-[#1D6FE8]">
+                  {isFound ? 'Ditemukan' : 'Hilang'}
+                </span>
               </div>
             </div>
-            <div className="mt-3 border-t border-slate-200/70 pt-2.5 text-[11px] text-slate-600">
-              <span className="font-semibold text-slate-700">Lokasi:</span> {item.location}
-            </div>
+            <p className="mt-2 text-[11px] text-slate-500">
+              {item.code} · {date}, {item.eventTime.replace(':', '.')} WIB
+            </p>
           </div>
         )}
 
-        <div className="mt-7 flex w-full flex-col gap-2.5">
-          <button
-            type="button"
-            onClick={() => navigate({ name: 'home' })}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1D6FE8] px-5 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#195EC9] transition-all"
-          >
-            <Home className="h-4 w-4" />
-            Kembali ke Beranda
-          </button>
+        {isFound && (
+          <div className="flex gap-2 rounded-xl bg-blue-50 p-3 text-left text-xs text-slate-600">
+            <Info className="h-4 w-4 shrink-0 text-[#1D6FE8]" />
+            <p>
+              Jika ada yang mengajukan klaim, periksa cirinya melalui Verifikasi → Permintaan Masuk
+              sebelum menyerahkan barang.
+            </p>
+          </div>
+        )}
 
-          {item && (
-            <button
-              type="button"
-              onClick={() => navigate({ name: 'detail', itemId: item.id, from: 'home' })}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 transition-colors"
-            >
-              <Eye className="h-4 w-4" />
-              Lihat Detail Laporan
-            </button>
-          )}
-        </div>
+        <button
+          type="button"
+          onClick={() => navigate({ name: 'home' })}
+          className="w-full rounded-xl bg-[#1D6FE8] py-3 text-sm font-semibold text-white"
+        >
+          Ke Beranda
+        </button>
+        {isFound && (
+          <p className="text-xs text-slate-500">Jaga barang tetap aman hingga pemilik terverifikasi.</p>
+        )}
       </div>
     </div>
   );

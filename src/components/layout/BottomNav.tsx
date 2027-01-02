@@ -1,10 +1,10 @@
-import { BadgeCheck, Home, PlusCircle, Search } from 'lucide-react';
+import { BadgeCheck, Home, PlusCircle, Search, User } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export function BottomNav() {
   const { route, navigate, pendingVerificationsCount } = useApp();
 
-  const isActive = (key: 'home' | 'search' | 'report' | 'verification') => {
+    const isActive = (key: 'home' | 'search' | 'report' | 'verification' | 'profile') => {
     if (key === 'verification') {
       return route.name === 'verification' || route.name === 'handover';
     }
@@ -38,6 +38,12 @@ export function BottomNav() {
       onClick: () =>
         navigate({ name: 'verification', verifSubTab: 'incoming' }),
     },
+        {
+      key: 'profile' as const,
+      label: 'Profil',
+      icon: User,
+      onClick: () => navigate({ name: 'profile' }),
+    },
   ];
 
   return (
@@ -45,7 +51,7 @@ export function BottomNav() {
       aria-label="Navigasi utama"
       className="sticky bottom-0 z-30 w-full border-t border-slate-200/80 bg-white/95 backdrop-blur-md pb-safe lg:hidden"
     >
-      <div className="mx-auto grid max-w-2xl grid-cols-4 px-2 pt-2.5 pb-1">
+      <div className="mx-auto grid max-w-2xl grid-cols-5 px-2 pt-2.5 pb-1">
         {navItems.map((item) => {
           const active = isActive(item.key);
           const Icon = item.icon;

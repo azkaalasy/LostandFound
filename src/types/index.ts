@@ -15,6 +15,8 @@ export type TimeFilter = 'all' | 'today' | 'week' | 'two_weeks' | 'month' | 'cus
 
 export type AppRoute =
   | { name: 'home' }
+  | { name: 'notifications' }
+  | { name: 'profile' }
   | { name: 'search'; initialCategory?: ItemCategory | 'Semua' }
   | { name: 'detail'; itemId: string; from?: 'home' | 'search' | 'handover' }
   | { name: 'report'; initialType?: ItemReportType }

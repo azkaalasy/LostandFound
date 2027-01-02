@@ -1,5 +1,9 @@
+import { NotificationsPage } from './pages/NotificationsPage';
+import { useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { AppShell } from './components/layout/AppShell';
+import { ProfilePage } from './pages/ProfilePage';
+import { AuthPages } from './pages/AuthPages';
 import { HomePage } from './pages/HomePage';
 import { SearchPage } from './pages/SearchPage';
 import { ItemDetailPage } from './pages/ItemDetailPage';
@@ -10,10 +14,12 @@ import { ClaimSuccessPage } from './pages/ClaimSuccessPage';
 import { VerificationPage } from './pages/VerificationPage';
 import { HandoverPage } from './pages/HandoverPage';
 
-function AppRouter() {
+function AppRouter({ onLogout }: { onLogout: () => void }) {
   const { route } = useApp();
 
   const hideBottomNav =
+    route.name === 'notifications' ||
+    route.name === 'report' ||
     route.name === 'detail' ||
     route.name === 'claim' ||
     route.name === 'claim-success' ||
@@ -22,6 +28,10 @@ function AppRouter() {
 
   const renderScreen = () => {
     switch (route.name) {
+      case 'notifications':
+        return <NotificationsPage />;
+      case 'profile':
+        return <ProfilePage onLogout={onLogout} />;
       case 'home':
         return <HomePage />;
       case 'search':
@@ -47,9 +57,13 @@ function AppRouter() {
 }
 
 export default function App() {
+  const [loggedIn, setLoggedIn] = useState(false);
+
+  if (!loggedIn) return <AuthPages onEnter={() => setLoggedIn(true)} />;
+
   return (
     <AppProvider>
-      <AppRouter />
+      <AppRouter onLogout={() => setLoggedIn(false)} />
     </AppProvider>
   );
 }
